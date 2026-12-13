@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AMI's — Visitor Management Service</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="has-hero">
+  <!-- Animated Grainient WebGL2 Background -->
+  <div id="grainientBg" class="grainient-bg grainient-container" aria-hidden="true">
+    <canvas class="grainient-canvas"></canvas>
+  </div>
+
+  <!-- Common Liquid Glass Floating Navigation Header -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.svg" alt="AMI's Logo" />
+      <span>AMI's</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-pill">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="visitor-entry.html">Entry</a></li>
+        <li><a href="logs.html">Logs</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="logs.html" class="chip-status" title="Currently checked-in visitors">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="navActiveCount">0 in</span>
+      </a>
+      <a href="visitor-entry.html" class="chip-cta">Check In</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Nocturne-Inspired 3-Slide Interactive Hero -->
+    <section id="heroSlider" class="hero-slider" aria-label="Visitor management highlights">
+      <!-- Slide 1: Warm Gold Shade -->
+      <article class="hero-slide is-active" data-slide="0">
+        <div class="slide-stage">
+          <div class="slide-copy">
+            <span class="pill-tag">01 · Digital Reception</span>
+            <h1 class="disp hero-title">
+              <span>Smart Visitor</span>
+              <span>Check-In Desk</span>
+            </h1>
+            <p class="hero-sub">
+              <span>Register AB Tower guests in seconds at the reception desk.</span>
+              <span>Zero paper logbooks. Fast host assignment.</span>
+            </p>
+            <div class="hero-btns">
+              <a href="visitor-entry.html" class="btn btn-dark">Check In Now →</a>
+              <a href="logs.html" class="btn btn-liquid">View Live Logs</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2: Cool Lilac Shade -->
+      <article class="hero-slide" data-slide="1">
+        <div class="slide-stage">
+          <div class="slide-copy">
+            <span class="pill-tag">02 · Instant Badge</span>
+            <h2 class="disp hero-title">
+              <span>Printable</span>
+              <span>Visitor Pass</span>
+            </h2>
+            <p class="hero-sub">
+              <span>Generate a crisp visitor pass with Pass ID, host, and entry time.</span>
+              <span>Ready to print or save at the AB Tower front desk.</span>
+            </p>
+            <div class="hero-btns">
+              <a href="visitor-entry.html" class="btn btn-dark">Create Pass →</a>
+              <a href="about.html" class="btn btn-liquid">How It Works</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 3: Fresh Mint Shade -->
+      <article class="hero-slide" data-slide="2">
+        <div class="slide-stage">
+          <div class="slide-copy">
+            <span class="pill-tag">03 · Live Tracking</span>
+            <h2 class="disp hero-title">
+              <span>Exit &amp; Visitor</span>
+              <span>Logs In Sync</span>
+            </h2>
+            <p class="hero-sub">
+              <span>See who is currently inside AB Tower and mark check-outs in one click.</span>
+              <span>Complete visit history always ready to search.</span>
+            </p>
+            <div class="hero-btns">
+              <a href="logs.html" class="btn btn-dark">Open Logs →</a>
+              <a href="contact.html" class="btn btn-liquid">Contact Desk</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Side Controls -->
+      <button id="heroPrev" class="slider-arrow prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button id="heroNext" class="slider-arrow next" type="button" aria-label="Next slide">&#8250;</button>
+
+      <!-- Bottom Dashes & Scroll Hint -->
+      <div class="slider-controls-bottom">
+        <div id="heroDashes" class="slider-dashes" role="tablist" aria-label="Choose slide">
+          <button class="slider-dash active" type="button" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+          <button class="slider-dash" type="button" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+          <button class="slider-dash" type="button" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+        </div>
+        <span id="heroStepHint" class="hero-hint">01 / 03</span>
+      </div>
+    </section>
+
+    <!-- Live Overview & Quick Actions -->
+    <section class="home-section container" aria-label="Desk overview">
+      <div class="section-heading">
+        <h2 class="disp">Today at the Gate</h2>
+        <p>Live counts update automatically as you check visitors in and out across the site.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Total Logged Visits</span>
+          <span id="statTotal" class="stat-value">0</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Currently Checked In</span>
+          <span id="statActive" class="stat-value">0</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Checked Out</span>
+          <span id="statOut" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="card feature-card">
+          <span class="feature-num">01</span>
+          <h3 class="disp">Visitor Entry</h3>
+          <p>Capture visitor name, mobile, email, host, and purpose of visit.</p>
+          <a href="visitor-entry.html" class="btn btn-outline">Open Form</a>
+        </div>
+
+        <div class="card feature-card">
+          <span class="feature-num">02</span>
+          <h3 class="disp">Pass Generation</h3>
+          <p>Every entry creates a unique Pass ID and printable gate badge automatically.</p>
+          <a href="visitor-entry.html" class="btn btn-outline">Issue Pass</a>
+        </div>
+
+        <div class="card feature-card">
+          <span class="feature-num">03</span>
+          <h3 class="disp">Visitor Logs</h3>
+          <p>Search visitor records, filter active check-ins, and mark exits in one click.</p>
+          <a href="logs.html" class="btn btn-outline">View Logs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Common Dark Footer + Walking Visitors Crowd -->
+  <footer class="site-footer">
+    <div class="crowd-stage" aria-hidden="true">
+      <canvas id="crowdCanvas"></canvas>
+    </div>
+
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="disp">
+            <span>AMI's Visitor Management Service</span>
+          </div>
+          <p>
+            Fast digital visitor registration, instant pass generation, and live
+            check-in/out logs for visitors entering AB Tower.
+          </p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="visitor-entry.html">Entry</a>
+          <a href="logs.html">Logs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AMI's VISITOR MANAGEMENT SERVICE</span>
+        <span>Abhishek Mishra</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="js/grainient.js"></script>
+  <script src="js/crowd.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

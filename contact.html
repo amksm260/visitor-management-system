@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contact — AMI's Visitor Management Service</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated Grainient WebGL2 Background -->
+  <div id="grainientBg" class="grainient-bg grainient-container" aria-hidden="true">
+    <canvas class="grainient-canvas"></canvas>
+  </div>
+
+  <!-- Common Liquid Glass Floating Navigation Header -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="images/logo.svg" alt="AMI's Logo" />
+      <span>AMI's</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-pill">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="visitor-entry.html">Entry</a></li>
+        <li><a href="logs.html">Logs</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="logs.html" class="chip-status" title="Currently checked-in visitors">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="navActiveCount">0 in</span>
+      </a>
+      <a href="visitor-entry.html" class="chip-cta">Check In</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="pill-tag">AB Tower Reception</span>
+      <h1 class="disp">Contact Desk</h1>
+      <p>
+        Visiting AB Tower? Reach our reception desk for arrival assistance,
+        visitor pass support, or entry enquiries.
+      </p>
+    </div>
+
+    <aside class="card contact-single" aria-label="AB Tower reception desk details">
+      <h2 style="font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em;">
+        Desk Information
+      </h2>
+      <ul class="contact-info-list">
+        <li>
+          <span class="contact-info-label">Location</span>
+          <span class="contact-info-val">AB Tower</span>
+        </li>
+        <li>
+          <span class="contact-info-label">Desk Hours</span>
+          <span class="contact-info-val">Mon – Sat · 9:00 AM – 5:30 PM</span>
+        </li>
+        <li>
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-val">reception@ami-services.in</span>
+        </li>
+      </ul>
+      <a href="visitor-entry.html" class="btn btn-dark">Go to Visitor Entry →</a>
+    </aside>
+  </main>
+
+  <!-- Common Dark Footer + Walking Visitors Crowd -->
+  <footer class="site-footer">
+    <div class="crowd-stage" aria-hidden="true">
+      <canvas id="crowdCanvas"></canvas>
+    </div>
+
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="disp">
+            <span>AMI's Visitor Management Service</span>
+          </div>
+          <p>
+            Fast digital visitor registration, instant pass generation, and live
+            check-in/out logs for visitors entering AB Tower.
+          </p>
+        </div>
+
+        <div class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="visitor-entry.html">Entry</a>
+          <a href="logs.html">Logs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AMI's VISITOR MANAGEMENT SERVICE</span>
+        <span>Abhishek Mishra</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="js/grainient.js"></script>
+  <script src="js/crowd.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
